@@ -18,8 +18,8 @@ android {
         applicationId 'com.dawns.tingstable'
         minSdk 26
         targetSdk 36
-        versionCode 15
-        versionName '0.6.9-Bata'
+        versionCode 16
+        versionName '0.6.10-Bata'
 
         buildConfigField 'String', 'RECIPE_CLOUD_OWNER', buildConfigString('ZAlan-dunk')
         buildConfigField 'String', 'RECIPE_CLOUD_REPOSITORY', buildConfigString('Dawnsdew-Recipe-Cloud')

@@ -15,8 +15,8 @@
 
 ## 下载 Android 测试版
 
-- 最新 Android 发布版本：**v0.6.9-Bata 测试版**
-- 当前 Android 源码版本：**v0.6.9-Bata**
+- 最新 Android 发布版本：**v0.6.10-Bata 测试版**
+- 当前 Android 源码版本：**v0.6.10-Bata**
 - 系统要求：Android 8.0（API 26）及以上
 - 下载地址：[前往 GitHub Releases](https://github.com/ZAlan-dunk/Dawnsdew-Lulu-s-Table/releases)。发布页仅用于安卓正式签名 APK，不提供 PWA 压缩包或 iOS 文件；APK 文件名以 `Dawnsdew-Lulu-s-Table` 开头。
 
@@ -109,8 +109,8 @@
 - Android Gradle Plugin 8.13.0
 - Gradle 8.14.3
 - `applicationId`：`com.dawns.tingstable`
-- `versionCode`：`15`
-- `versionName`：`0.6.9-Bata`
+- `versionCode`：`16`
+- `versionName`：`0.6.10-Bata`
 - 最低 SDK：26
 - 目标 SDK：36
 

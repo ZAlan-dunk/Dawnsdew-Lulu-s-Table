@@ -26,6 +26,11 @@
 
 ## Iterations
 
+### 2026-12-31 v0.6.10-Bata
+
+- Changes: Fixed Android Home Hero and Recipe Detail Hero collapsing/over-expanding to full viewport height caused by raw `new View(this)` horizontal spacers using `WRAP_CONTENT` inside `ScrollView(fillViewport=true)` (replaced all flex spacers with `android.widget.Space` using `(0, 0, 1f)` and disabled `fillViewport`). Upgraded all 5 `ic_nav_*.xml` bottom dock icons to crisp stroke-only vector line art so uniform tinting stays distinct across all 6 skins.
+- Verification: Re-ran 61/61 Android unit tests, Debug/Release Lint (0 errors), Release APK assembly (`versionCode 16` / `0.6.10-Bata`), and GitHub Actions signed release build + Release upload.
+
 ### 2026-12-31 v0.6.9-Bata
 
 - Changes: Fixed Yunfeng Special external-link scroll reset by persisting per-special scroll position and last-viewed recipe anchor (`SpecialReadingState` / `SpecialReadingRepository` on Android; `specialReading` + `lastResume` on PWA) with return highlight pulse, inline search, list/gallery toggle, resume banner, floating quick-anchor capsule, and Home resume shortcut. Introduced a 6-skin multi-layout theme system keeping 2 zero-FX minimalist baselines (`light` / `night`) and adding 4 colorful editorial skins (`plum`, `peach`, `sea`, `star`) with distinct Home layouts and reduced-motion-safe ambient visuals. Upgraded Home, Recipes (micro-seals, dismissible active filter bar, readiness hint), Recipe Detail (cooking focus mode with screen wake-lock, pantry comparison, interactive steps, and auto-detected step countdown timers), Pantry (1-tap status cycle + out-of-stock Snackbar; PWA parity with 8 shelves, 4 status filters, and 11-group Chinese synonyms), Shopping List (aisle grouping, zero-popup check, batch restock with undo), and Recipe Form (quick dual-field ingredient helper).

@@ -1,5 +1,16 @@
 # 更新记录
 
+## v0.6.10-Bata — 2026-12-31
+
+### 修复
+
+- 修复首页与菜谱详情页顶部卡片中横向占位 `View` 在 `ScrollView` 二次测量时被撑成整屏高度的严重布局异常（改用 `android.widget.Space(0, 0, 1f)` 并关闭 `ScrollView.fillViewport`）。
+- 升级底部 5 个导航图标为清晰线条矢量（首页、菜谱、菜篮、特典、清单），修复统一 `Tint` 下旧填充图标显示为实心色块的问题。
+
+### 兼容性
+
+- Android 升级至 `versionCode 16` / `versionName 0.6.10-Bata`，包名 `com.dawns.tingstable`、仓库正式签名与全部本地存档键保持不变，可直接覆盖安装 `v0.6.5`～`v0.6.9-Bata`。
+
 ## v0.6.9-Bata — 2026-12-31
 
 ### 云峰特典阅读锚点与检索

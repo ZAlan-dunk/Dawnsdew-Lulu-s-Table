@@ -451,7 +451,7 @@ public class MainActivity extends Activity {
             if (i + 1 < modes.length) {
                 row.addView(themeOptionCard(modes[i + 1]), weighted());
             } else {
-                row.addView(new View(this), weighted());
+                addFlexSpacer(row);
             }
             body.addView(row, spaced(10));
         }
@@ -883,8 +883,7 @@ public class MainActivity extends Activity {
         badge.setBackground(roundRect(Color.argb(42, 255, 255, 255), 99, Color.TRANSPARENT));
         top.addView(badge);
         if (!centered) {
-            View spacer = new View(this);
-            top.addView(spacer, weighted());
+            addFlexSpacer(top);
             String meta = heroRecipe == null ? "本地优先"
                     : heroRecipe.minutes + " 分钟 · " + (hasCanCook ? "食材齐" : RecipeCuisines.normalize(heroRecipe.cuisine));
             top.addView(text(meta, 11, HERO_MUTED, false));
@@ -2292,7 +2291,7 @@ public class MainActivity extends Activity {
         badge.setPadding(dp(9), dp(3), dp(9), dp(3));
         badge.setBackground(roundRect(CINNABAR_LIGHT, 99, Color.TRANSPARENT));
         heroTop.addView(badge);
-        heroTop.addView(new View(this), weighted());
+        addFlexSpacer(heroTop);
         Button wakeBtn = textButton(keepScreenOn ? "☀ 常亮中" : "☀ 屏幕常亮", true);
         wakeBtn.setTextSize(11);
         wakeBtn.setMinHeight(dp(40));
@@ -3852,7 +3851,7 @@ public class MainActivity extends Activity {
 
     private ScrollView scroll(View child) {
         ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
+        scroll.setFillViewport(false);
         scroll.setClipToPadding(false);
         scroll.addView(child, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return scroll;
@@ -3911,6 +3910,11 @@ public class MainActivity extends Activity {
     private void addGap(LinearLayout parent, int widthDp) {
         View gap = new View(this);
         parent.addView(gap, new LinearLayout.LayoutParams(dp(widthDp), 1));
+    }
+
+    private void addFlexSpacer(LinearLayout parent) {
+        android.widget.Space spacer = new android.widget.Space(this);
+        parent.addView(spacer, new LinearLayout.LayoutParams(0, 0, 1f));
     }
 
     private int dp(float value) {
