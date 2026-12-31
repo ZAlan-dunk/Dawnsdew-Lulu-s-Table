@@ -141,19 +141,6 @@ public class PantryRepository {
     }
 
     private String guessCategory(String name) {
-        String value = name == null ? "" : name;
-        if (containsAny(value, "猪", "牛", "羊", "鸡翅", "鸡胸", "鸡肉", "鸭", "鹅", "排骨", "肉")) return "肉禽";
-        if (containsAny(value, "鱼", "虾", "蟹", "贝", "紫菜", "海带", "鱿鱼")) return "水鲜";
-        if (containsAny(value, "蛋", "豆腐", "豆干", "豆皮", "牛奶", "奶酪", "酸奶")) return "蛋豆";
-        if (containsAny(value, "米", "面", "馒头", "饼", "粉", "小米", "燕麦")) return "谷物";
-        if (containsAny(value, "油", "盐", "糖", "醋", "酱", "料酒", "花椒", "辣椒粉")) return "调料";
-        if (containsAny(value, "苹果", "香蕉", "橙", "梨", "葡萄", "桃", "莓", "水果")) return "水果";
-        if (containsAny(value, "菜", "瓜", "椒", "菇", "菌", "笋", "葱", "姜", "蒜", "土豆", "番茄", "西红柿", "萝卜", "茄子", "南瓜")) return "时蔬";
-        return "其他";
-    }
-
-    private boolean containsAny(String value, String... needles) {
-        for (String needle : needles) if (value.contains(needle)) return true;
-        return false;
+        return com.dawns.tingstable.util.ShoppingCategorizer.categoryFor(name);
     }
 }

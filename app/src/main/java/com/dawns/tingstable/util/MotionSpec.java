@@ -260,6 +260,130 @@ public final class MotionSpec {
                 .start();
     }
 
+    /** Soft jelly squash-and-stretch feedback for 1-tap status cycling. */
+    public static void jellyTap(View view) {
+        cancelAndReset(view);
+        if (!enabled()) return;
+        AnimatorListenerAdapter listener = new AnimatorListenerAdapter() {
+            private boolean canceled;
+
+            @Override public void onAnimationCancel(Animator animation) { canceled = true; resetVisible(view); }
+
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (canceled) return;
+                view.animate()
+                        .scaleX(1.04f)
+                        .scaleY(0.96f)
+                        .setDuration(85L)
+                        .setInterpolator(EASING)
+                        .withEndAction(() -> view.animate()
+                                .scaleX(1f)
+                                .scaleY(1f)
+                                .setDuration(95L)
+                                .setInterpolator(EASING)
+                                .setListener(new FinishListener(() -> resetVisible(view)))
+                                .start())
+                        .start();
+            }
+        };
+        view.animate()
+                .scaleX(0.92f)
+                .scaleY(1.07f)
+                .setDuration(80L)
+                .setInterpolator(EASING)
+                .setListener(listener)
+                .start();
+    }
+
+    /** Gentle scale-pulse acknowledgement when returning to a Special recipe anchor card. */
+    public static void anchorPulse(View view) {
+        cancelAndReset(view);
+        if (!enabled()) return;
+        AnimatorListenerAdapter listener = new AnimatorListenerAdapter() {
+            private boolean canceled;
+
+            @Override public void onAnimationCancel(Animator animation) { canceled = true; resetVisible(view); }
+
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (canceled) return;
+                view.animate()
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .alpha(1f)
+                        .setDuration(220L)
+                        .setInterpolator(EASING)
+                        .setListener(new FinishListener(() -> resetVisible(view)))
+                        .start();
+            }
+        };
+        view.animate()
+                .scaleX(1.022f)
+                .scaleY(1.022f)
+                .alpha(0.94f)
+                .setDuration(180L)
+                .setInterpolator(EASING)
+                .setListener(listener)
+                .start();
+    }
+
+    /** Smooth upward crossfade for shuffling Tonight's recommendation. */
+    public static void dishSwap(View view, float offsetPx, Runnable update) {
+        cancelAndReset(view);
+        if (!enabled()) {
+            update.run();
+            return;
+        }
+        AnimatorListenerAdapter listener = new AnimatorListenerAdapter() {
+            private boolean canceled;
+
+            @Override public void onAnimationCancel(Animator animation) { canceled = true; resetVisible(view); }
+
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (canceled) return;
+                update.run();
+                view.setTranslationY(offsetPx);
+                view.setAlpha(0f);
+                view.animate()
+                        .translationY(0f)
+                        .alpha(1f)
+                        .setDuration(180L)
+                        .setInterpolator(EASING)
+                        .setListener(new FinishListener(() -> resetVisible(view)))
+                        .start();
+            }
+        };
+        view.animate()
+                .translationY(-offsetPx * 0.6f)
+                .alpha(0f)
+                .setDuration(110L)
+                .setInterpolator(EASING)
+                .setListener(listener)
+                .start();
+    }
+
+    /** Subtle staggered entrance for top-level cards on thematic skins. */
+    public static void staggeredEnter(android.view.ViewGroup container, float offsetPx) {
+        if (container == null || !enabled()) return;
+        int count = Math.min(container.getChildCount(), 6);
+        for (int i = 0; i < count; i++) {
+            View child = container.getChildAt(i);
+            cancelAndReset(child);
+            child.setAlpha(0f);
+            child.setTranslationY(offsetPx);
+            child.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setStartDelay(i * 34L)
+                    .setDuration(220L)
+                    .setInterpolator(EASING)
+                    .setListener(new FinishListener(() -> resetVisible(child)))
+                    .start();
+        }
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     public static void attachPress(View view) {
         view.setOnTouchListener((target, event) -> {

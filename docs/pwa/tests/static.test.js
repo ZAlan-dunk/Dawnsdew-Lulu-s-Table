@@ -23,11 +23,14 @@ test("service worker precaches every local app shell asset", () => {
   const source = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
   const expected = ["index.html", "styles.css", "core.js", "app.js", "manifest.webmanifest", "built-in-recipes.json", "yunfeng-special.json"];
   expected.forEach((asset) => assert.match(source, new RegExp(asset.replaceAll(".", "\\."))));
+  assert.match(source, /v0\.6\.9-bata/);
 });
 
-test("javascript parses without a browser runtime", () => {
+test("javascript parses without a browser runtime and never embeds a GitHub token", () => {
   ["core.js", "app.js", "service-worker.js"].forEach((file) => {
-    new vm.Script(fs.readFileSync(path.join(root, file), "utf8"), { filename: file });
+    const content = fs.readFileSync(path.join(root, file), "utf8");
+    new vm.Script(content, { filename: file });
+    assert.doesNotMatch(content, /github_pat_|ghp_/);
   });
 });
 
@@ -39,12 +42,15 @@ test("catalogs contain the retained Android content", () => {
   assert.equal(new Set(yunfeng.recipes.map((item) => item.id)).size, 150);
 });
 
-test("source includes safe areas, reduced motion, and compact icon tools", () => {
+test("source includes safe areas, reduced motion, 6 themes, and compact icon tools", () => {
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.match(css, /safe-area-inset-top/);
   assert.match(css, /safe-area-inset-bottom/);
   assert.match(css, /prefers-reduced-motion/);
+  ["light", "night", "plum", "peach", "sea", "star"].forEach((theme) => {
+    assert.match(css, new RegExp(`data-theme="${theme}"`));
+  });
   assert.match(html, /apple-mobile-web-app-capable/);
   assert.match(html, /apple-touch-icon/);
 });

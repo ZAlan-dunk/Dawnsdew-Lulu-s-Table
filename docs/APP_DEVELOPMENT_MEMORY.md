@@ -26,6 +26,13 @@
 
 ## Iterations
 
+### 2026-12-31 v0.6.9-Bata
+
+- Changes: Fixed Yunfeng Special external-link scroll reset by persisting per-special scroll position and last-viewed recipe anchor (`SpecialReadingState` / `SpecialReadingRepository` on Android; `specialReading` + `lastResume` on PWA) with return highlight pulse, inline search, list/gallery toggle, resume banner, floating quick-anchor capsule, and Home resume shortcut. Introduced a 6-skin multi-layout theme system keeping 2 zero-FX minimalist baselines (`light` / `night`) and adding 4 colorful editorial skins (`plum`, `peach`, `sea`, `star`) with distinct Home layouts and reduced-motion-safe ambient visuals. Upgraded Home, Recipes (micro-seals, dismissible active filter bar, readiness hint), Recipe Detail (cooking focus mode with screen wake-lock, pantry comparison, interactive steps, and auto-detected step countdown timers), Pantry (1-tap status cycle + out-of-stock Snackbar; PWA parity with 8 shelves, 4 status filters, and 11-group Chinese synonyms), Shopping List (aisle grouping, zero-popup check, batch restock with undo), and Recipe Form (quick dual-field ingredient helper).
+- Decisions and new preferences: Keep `light` and `night` strictly minimalist with zero ambient FX and backward-compatible storage keys (`"dark"` maps to `night`); colorful themes own distinct Home layouts and subtle ambient effects that degrade cleanly under reduced motion. Themes and special reading anchors remain strictly device-local outside cloud recipe collections.
+- Verification: Local verification passed with 61/61 Android JUnit tests (0 failures, 0 errors), Debug/Release Lint (0 errors), Release APK assembly (`versionCode='15' versionName='0.6.9-Bata'`, `application-label:'懒羊羊当大厨~'`), and 14/14 PWA Node tests.
+- Commit and delivery: Pushed to `main` to trigger `Android verification` (signed Release APK) and `PWA verification and Pages deployment`.
+
 ### 2026-08-12 v0.6.8-Bata
 
 - Changes: Added an iPhone/iPad installable PWA with standalone manifest, Apple touch icons, offline app shell, safe-area layout, light/night skins, compact recipe tools, local recipe/pantry/shopping flows, built-in specials, personal collections, optional direct GitHub sync, and JSON recovery.

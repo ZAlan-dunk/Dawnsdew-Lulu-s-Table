@@ -1,4 +1,4 @@
-const CACHE_NAME = "lazy-sheep-chef-lulu-v0.6.8-bata-1";
+const CACHE_NAME = "lazy-sheep-chef-lulu-v0.6.9-bata-1";
 const APP_SHELL = [
   "./",
   "./index.html",
